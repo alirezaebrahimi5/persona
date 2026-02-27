@@ -28,7 +28,7 @@ export function FloatingTabBar<T extends string>({
       className={`sticky top-0 z-20 -mx-4 px-4 pt-0 pb-1.5 flex justify-center ${className}`}
       style={{ marginTop: '-0.65rem' }}
     >
-      <div className="flex items-center gap-0.5 p-1 rounded-xl border border-white/10 w-fit max-w-full overflow-x-auto bg-[#141414]/90">
+      <div className="flex items-center gap-0.5 p-1 rounded-xl border border-white/10 w-fit max-w-full overflow-x-auto bg-surface">
         {tabs.map(({ id, label, icon: Icon }) => {
           const active = activeId === id;
           return (
@@ -37,7 +37,7 @@ export function FloatingTabBar<T extends string>({
               type="button"
               onClick={() => onSelect(id)}
               className={`flex items-center justify-center gap-1.5 min-w-0 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-200 shrink-0 whitespace-nowrap ${
-                active ? 'bg-white/15 text-[#d4b483]' : 'bg-[#1a1a1a] text-[#a3a3a3] hover:bg-white/10 hover:text-[#e5e5e5]'
+                active ? 'bg-white/15 text-[var(--color-gold)]' : 'bg-white/5 text-[#a3a3a3] hover:bg-white/10 hover:text-[var(--color-text)]'
               }`}
             >
               {Icon && <Icon className="w-4 h-4 shrink-0" />}
@@ -49,7 +49,7 @@ export function FloatingTabBar<T extends string>({
           <button
             type="button"
             onClick={extraAction.onClick}
-            className="flex items-center justify-center gap-1 p-2 rounded-lg bg-[#1a1a1a] text-[#a3a3a3] hover:bg-white/10 hover:text-[#d4b483] transition-all shrink-0"
+            className="flex items-center justify-center gap-1 p-2 rounded-lg bg-[#1a1a1a] text-[#a3a3a3] hover:bg-white/10 hover:text-[var(--color-gold)] transition-all shrink-0"
             aria-label={extraAction.label}
           >
             <extraAction.icon className="w-4 h-4" />

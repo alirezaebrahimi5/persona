@@ -55,7 +55,7 @@ export function ExplorePage() {
       {/* Toast */}
       {toast && (
         <div
-          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#1a1a1a]/95 border border-white/15 backdrop-blur-md text-[#e5e5e5] text-sm font-medium shadow-lg transition-opacity duration-200"
+          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-surface border border-white/15 backdrop-blur-md text-[var(--color-text)] text-sm font-medium shadow-lg transition-opacity duration-200"
           role="status"
           aria-live="polite"
         >
@@ -63,7 +63,7 @@ export function ExplorePage() {
         </div>
       )}
 
-      <p className="text-[#a3a3a3] text-sm mb-4">
+      <p className="text-[var(--color-text)] opacity-80 text-sm mb-4">
         Discover ideas by depth and resonance. No swipe—just signal.
       </p>
 
@@ -72,7 +72,7 @@ export function ExplorePage() {
           <button
             type="button"
             onClick={() => setShowSearchFind(false)}
-            className="flex items-center gap-2 text-sm text-[#a3a3a3] hover:text-[#d4b483] mb-4"
+            className="flex items-center gap-2 text-sm text-[var(--color-text)] opacity-80 hover:text-[var(--color-gold)] mb-4"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to explore

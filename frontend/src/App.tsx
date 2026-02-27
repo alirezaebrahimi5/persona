@@ -15,6 +15,8 @@ import { NotifPage } from './pages/NotifPage';
 import { NotifProvider } from './context/NotifContext';
 import { UnlockProvider } from './context/UnlockContext';
 import { FollowProvider } from './context/FollowContext';
+import { BookmarkProvider } from './context/BookmarkContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { ChallengeModalProvider } from './context/ChallengeModalContext';
 import { ProfilePage } from './pages/ProfilePage';
 import { ProfileViewPage } from './pages/ProfileViewPage';
@@ -67,6 +69,8 @@ export default function App() {
         <NotifProvider>
           <UnlockProvider>
           <FollowProvider>
+          <BookmarkProvider>
+          <ThemeProvider>
           <QuoteModalProvider>
             <ChallengeModalProvider>
               <BrowserRouter>
@@ -74,6 +78,8 @@ export default function App() {
               </BrowserRouter>
             </ChallengeModalProvider>
           </QuoteModalProvider>
+          </ThemeProvider>
+          </BookmarkProvider>
           </FollowProvider>
           </UnlockProvider>
         </NotifProvider>

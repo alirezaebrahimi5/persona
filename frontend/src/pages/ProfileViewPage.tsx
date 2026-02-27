@@ -5,7 +5,8 @@ import { useFeed } from '../context/FeedContext';
 import { useNotif } from '../context/NotifContext';
 import { useFollow } from '../context/FollowContext';
 import { MOCK_USERS, MOCK_PROFILE_ANALYTICS } from '../mock/data';
-import { ArrowLeft, BarChart3, Shield, TrendingUp, Zap, UserPlus, MessageSquare, Heart, Target, Activity, Gauge } from 'lucide-react';
+import { ArrowLeft, BarChart3, Shield, TrendingUp, Zap, UserPlus, MessageSquare, Heart, Target, Activity, Gauge, Bookmark } from 'lucide-react';
+import { useBookmark } from '../context/BookmarkContext';
 
 export function ProfileViewPage() {
   const { userId } = useParams<{ userId: string }>();
@@ -14,6 +15,7 @@ export function ProfileViewPage() {
   const { signals } = useFeed();
   const { addNotif } = useNotif();
   const { isFollowing, toggleFollow } = useFollow();
+  const { isProfileBookmarked, toggleProfile } = useBookmark();
   const [blinked, setBlinked] = useState(false);
 
   if (userId === 'me' || userId === me?.id) {
@@ -24,12 +26,13 @@ export function ProfileViewPage() {
   const user = userId ? MOCK_USERS.find((u) => u.id === userId) : null;
   const analytics = MOCK_PROFILE_ANALYTICS;
   const theirSignals = user ? signals.filter((s) => s.authorId === user.id) : [];
+  const profileBookmarked = user ? isProfileBookmarked(user.id) : false;
 
   if (!user) {
     return (
       <div className="px-4 py-8 text-center text-[#a3a3a3]">
         User not found.
-        <button type="button" onClick={() => navigate(-1)} className="mt-4 text-[#d4b483] hover:underline">
+        <button type="button" onClick={() => navigate(-1)} className="mt-4 text-[var(--color-gold)] hover:underline">
           Back
         </button>
       </div>
@@ -47,16 +50,16 @@ export function ProfileViewPage() {
         Back
       </button>
       <div className="flex items-center gap-4 mb-6">
-        <div className="w-24 h-24 rounded-full bg-[#d4b483]/20 flex items-center justify-center overflow-hidden shrink-0">
+        <div className="w-24 h-24 rounded-full bg-[var(--color-gold)]/20 flex items-center justify-center overflow-hidden shrink-0">
           {user.profileImageUrl ? (
             <img src={user.profileImageUrl} alt="" className="w-full h-full object-cover" />
           ) : (
-            <span className="text-3xl font-serif font-bold text-[#d4b483]">{user.username.slice(0, 1)}</span>
+            <span className="text-3xl font-serif font-bold text-[var(--color-gold)]">{user.username.slice(0, 1)}</span>
           )}
         </div>
         <div className="min-w-0">
           <h1 className="text-2xl font-serif font-bold text-white">{user.username}</h1>
-          <p className="text-[#d4b483] font-mono">{user.mbti}</p>
+          <p className="text-[var(--color-gold)] font-mono">{user.mbti}</p>
           {(user.location || user.birthday) && (
             <p className="text-sm text-[#a3a3a3] mt-1">
               {[user.location, user.birthday ? new Date(user.birthday).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : null].filter(Boolean).join(' · ')}
@@ -93,7 +96,7 @@ export function ProfileViewPage() {
           <h2 className="text-sm font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">Hobbies</h2>
           <div className="flex flex-wrap gap-2">
             {user.hobbies.map((h) => (
-              <span key={h} className="px-3 py-1.5 rounded-full bg-[#d4b483]/10 text-[#d4b483] text-sm border border-[#d4b483]/20">{h}</span>
+              <span key={h} className="px-3 py-1.5 rounded-full bg-[var(--color-gold)]/10 text-[var(--color-gold)] text-sm border border-[var(--color-gold)]/20">{h}</span>
             ))}
           </div>
         </section>
@@ -174,12 +177,12 @@ export function ProfileViewPage() {
           <p className="text-xs text-[#a3a3a3]">Emotional regulation</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <MessageSquare className="w-5 h-5 text-[#d4b483] mb-1" />
+          <MessageSquare className="w-5 h-5 text-[var(--color-gold)] mb-1" />
           <p className="text-sm font-medium text-white">{analytics.communicationStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Communication style</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <Heart className="w-5 h-5 text-[#d4b483] mb-1" />
+          <Heart className="w-5 h-5 text-[var(--color-gold)] mb-1" />
           <p className="text-sm font-medium text-white">{analytics.loveLanguage}</p>
           <p className="text-xs text-[#a3a3a3]">Love language</p>
         </div>
@@ -192,12 +195,12 @@ export function ProfileViewPage() {
           <p className="text-xs text-[#a3a3a3]">Intimacy style</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <Target className="w-5 h-5 text-[#d4b483] mb-1" />
+          <Target className="w-5 h-5 text-[var(--color-gold)] mb-1" />
           <p className="text-sm font-medium text-white">{analytics.decisionMaking}</p>
           <p className="text-xs text-[#a3a3a3]">Decision making</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <Activity className="w-5 h-5 text-[#d4b483] mb-1" />
+          <Activity className="w-5 h-5 text-[var(--color-gold)] mb-1" />
           <p className="text-sm font-medium text-white">{analytics.stressResponse}</p>
           <p className="text-xs text-[#a3a3a3]">Stress response</p>
         </div>
@@ -212,50 +215,50 @@ export function ProfileViewPage() {
               <div key={dim} className="flex items-center gap-2">
                 <span className="text-xs text-[#a3a3a3] w-12">{dim}</span>
                 <div className="flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
-                  <div className="h-full rounded-full bg-[#d4b483]/60" style={{ width: `${pct}%` }} />
+                  <div className="h-full rounded-full chart-bar-fill" style={{ width: `${pct}%` }} />
                 </div>
-                <span className="text-xs text-[#d4b483] font-mono w-8">{value}</span>
+                <span className="text-xs text-[var(--color-gold)] font-mono w-8">{value}</span>
               </div>
             ))}
           </div>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Openness</p>
-          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full bg-[#d4b483]/60" style={{ width: `${analytics.opennessScore}%` }} /></div>
+          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.opennessScore}%` }} /></div>
           <p className="text-lg font-bold text-white">{analytics.opennessScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Conscientiousness</p>
-          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full bg-[#d4b483]/60" style={{ width: `${analytics.conscientiousnessScore}%` }} /></div>
+          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.conscientiousnessScore}%` }} /></div>
           <p className="text-lg font-bold text-white">{analytics.conscientiousnessScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Extraversion</p>
-          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full bg-[#d4b483]/60" style={{ width: `${analytics.extraversionScore}%` }} /></div>
+          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.extraversionScore}%` }} /></div>
           <p className="text-lg font-bold text-white">{analytics.extraversionScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Agreeableness</p>
-          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full bg-[#d4b483]/60" style={{ width: `${analytics.agreeablenessScore}%` }} /></div>
+          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.agreeablenessScore}%` }} /></div>
           <p className="text-lg font-bold text-white">{analytics.agreeablenessScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Neuroticism</p>
-          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full bg-[#d4b483]/60" style={{ width: `${analytics.neuroticismScore}%` }} /></div>
+          <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.neuroticismScore}%` }} /></div>
           <p className="text-lg font-bold text-white">{analytics.neuroticismScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <Shield className="w-5 h-5 text-[#d4b483] mb-1" />
+          <Shield className="w-5 h-5 text-[var(--color-gold)] mb-1" />
           <p className="text-lg font-bold text-white">{analytics.stabilityPotential}%</p>
           <p className="text-xs text-[#a3a3a3]">Stability potential</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <TrendingUp className="w-5 h-5 text-[#d4b483] mb-1" />
+          <TrendingUp className="w-5 h-5 text-[var(--color-gold)] mb-1" />
           <p className="text-lg font-bold text-white">{analytics.growthPotential}%</p>
           <p className="text-xs text-[#a3a3a3]">Growth potential</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <Gauge className="w-5 h-5 text-[#d4b483] mb-1" />
+          <Gauge className="w-5 h-5 text-[var(--color-gold)] mb-1" />
           <p className="text-lg font-bold text-white">{analytics.compatibilityReadiness}%</p>
           <p className="text-xs text-[#a3a3a3]">Compatibility readiness</p>
         </div>
@@ -269,38 +272,55 @@ export function ProfileViewPage() {
         </div>
       </div>
       {me && (
-        <div className="flex gap-2 mb-6">
-          <button
-            type="button"
-            onClick={() => {
-              if (blinked) return;
-              addNotif({
-                type: 'blink_sent',
-                fromUserId: me.id,
-                fromUsername: me.username,
-                targetUserId: user.id,
-                targetUsername: user.username,
-              });
-              setBlinked(true);
-            }}
-            disabled={blinked}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border transition-colors ${
-              blinked ? 'bg-white/5 text-[#737373] border-white/10 cursor-default' : 'bg-[#d4b483]/20 text-[#d4b483] border-[#d4b483]/30 hover:bg-[#d4b483]/30'
-            }`}
-          >
-            <Zap className="w-4 h-4" />
-            {blinked ? 'Blinked' : 'Blink'}
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleFollow(user.id)}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border transition-colors ${
-              isFollowing(user.id) ? 'bg-[#d4b483]/20 text-[#d4b483] border-[#d4b483]/30' : 'bg-white/5 text-[#a3a3a3] border-white/10 hover:bg-white/10'
-            }`}
-          >
-            <UserPlus className="w-4 h-4" />
-            {isFollowing(user.id) ? 'Following' : 'Follow'}
-          </button>
+        <div className="space-y-3 mb-6">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => toggleFollow(user.id)}
+              className={`flex-1 min-w-[120px] flex items-center justify-center gap-2 py-3.5 rounded-xl border-2 font-medium transition-all ${
+                isFollowing(user.id)
+                  ? 'bg-[var(--color-gold)]/25 text-[var(--color-gold)] border-[var(--color-gold)]/40 hover:bg-[var(--color-gold)]/30'
+                  : 'bg-white/10 text-white border-white/20 hover:bg-white/15 hover:border-white/30'
+              }`}
+            >
+              <UserPlus className="w-4 h-4" />
+              {isFollowing(user.id) ? 'Following' : 'Follow'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (blinked) return;
+                addNotif({
+                  type: 'blink_sent',
+                  fromUserId: me.id,
+                  fromUsername: me.username,
+                  targetUserId: user.id,
+                  targetUsername: user.username,
+                });
+                setBlinked(true);
+              }}
+              disabled={blinked}
+              className={`flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl border-2 transition-all ${
+                blinked ? 'bg-white/5 text-[var(--color-text)] opacity-50 border-white/10 cursor-default' : 'bg-[var(--color-gold)]/20 text-[var(--color-gold)] border-[var(--color-gold)]/30 hover:bg-[var(--color-gold)]/30'
+              }`}
+            >
+              <Zap className="w-4 h-4" />
+              {blinked ? 'Blinked' : 'Blink'}
+            </button>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => toggleProfile(user.id)}
+              className={`flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl border-2 transition-colors ${
+                profileBookmarked ? 'bg-[var(--color-gold)]/20 text-[var(--color-gold)] border-[var(--color-gold)]/30' : 'bg-white/5 text-[var(--color-text)] opacity-80 border-white/10 hover:bg-white/10 hover:text-[var(--color-text)]'
+              }`}
+              title={profileBookmarked ? 'Remove bookmark' : 'Bookmark profile'}
+            >
+              <Bookmark className={`w-4 h-4 ${profileBookmarked ? 'fill-[var(--color-gold)]' : ''}`} />
+              {profileBookmarked ? 'Saved' : 'Save'}
+            </button>
+          </div>
         </div>
       )}
       <h2 className="text-sm font-mono text-[#a3a3a3] uppercase tracking-wider mb-3">
@@ -312,7 +332,7 @@ export function ProfileViewPage() {
         <div className="space-y-3">
           {theirSignals.map((s) => (
             <div key={s.id} className="p-4 rounded-xl bg-white/5 border border-white/10">
-              {s.prompt ? <p className="text-xs text-[#d4b483] font-mono mb-1">{s.prompt}</p> : null}
+              {s.prompt ? <p className="text-xs text-[var(--color-gold)] font-mono mb-1">{s.prompt}</p> : null}
               <p className="text-sm text-[#e5e5e5] line-clamp-2">{s.body}</p>
             </div>
           ))}

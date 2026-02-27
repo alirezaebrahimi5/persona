@@ -73,11 +73,11 @@ export function ChatListPage() {
 
       {tab === 'chats' ? (
         <>
-          <p className="text-[#a3a3a3] text-sm mb-4 mt-2">
+          <p className="text-[var(--color-text)] opacity-80 text-sm mb-4 mt-2">
             Conversations you’ve unlocked. Blink each other or accept match to chat.
           </p>
           {allUnlocked.length === 0 ? (
-            <p className="text-[#a3a3a3] text-sm py-8 text-center">
+            <p className="text-[var(--color-text)] opacity-80 text-sm py-8 text-center">
               No chats yet. Match with someone or blink each other to unlock.
             </p>
           ) : (
@@ -89,18 +89,18 @@ export function ChatListPage() {
                   onClick={() => navigate(`/match/${m.userId}`)}
                   className="w-full flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors text-left"
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#d4b483]/20 flex items-center justify-center shrink-0">
-                    <MessageCircle className="w-6 h-6 text-[#d4b483]" />
+                  <div className="w-12 h-12 rounded-full bg-[var(--color-gold)]/20 flex items-center justify-center shrink-0">
+                    <MessageCircle className="w-6 h-6 text-[var(--color-gold)]" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); setProfileUserId(m.userId); }}
-                      className="font-medium text-white hover:underline"
+                      className="font-medium text-[var(--color-text)] hover:underline"
                     >
                       {m.username}
                     </button>
-                    <p className="text-xs text-[#d4b483] font-mono">{m.mbti}</p>
+                    <p className="text-xs text-[var(--color-gold)] font-mono">{m.mbti}</p>
                   </div>
                 </button>
               ))}
@@ -109,11 +109,11 @@ export function ChatListPage() {
         </>
       ) : (
         <>
-          <p className="text-[#a3a3a3] text-sm mb-4 mt-2">
+          <p className="text-[var(--color-text)] opacity-80 text-sm mb-4 mt-2">
             Someone blinked you? Blink back to unlock chat, or reject.
           </p>
           {blinkRequests.length === 0 ? (
-            <p className="text-[#a3a3a3] text-sm py-8 text-center">No blink requests.</p>
+            <p className="text-[var(--color-text)] opacity-80 text-sm py-8 text-center">No blink requests.</p>
           ) : (
             <div className="space-y-3">
               {blinkRequests.map((n) => (
@@ -126,29 +126,29 @@ export function ChatListPage() {
                     onClick={() => setProfileUserId(n.fromUserId)}
                     className="flex items-center gap-4 w-full text-left"
                   >
-                    <div className="w-12 h-12 rounded-full bg-[#d4b483]/20 flex items-center justify-center shrink-0 overflow-hidden">
+                    <div className="w-12 h-12 rounded-full bg-[var(--color-gold)]/20 flex items-center justify-center shrink-0 overflow-hidden">
                       {(() => {
                         const u = MOCK_USERS.find((x) => x.id === n.fromUserId);
-                        return u?.profileImageUrl ? <img src={u.profileImageUrl} alt="" className="w-full h-full object-cover" /> : <User className="w-6 h-6 text-[#d4b483]" />;
+                        return u?.profileImageUrl ? <img src={u.profileImageUrl} alt="" className="w-full h-full object-cover" /> : <User className="w-6 h-6 text-[var(--color-gold)]" />;
                       })()}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-white break-words">{n.fromUsername}</p>
-                      <p className="text-sm text-[#a3a3a3]">blinked you · {formatTime(n.createdAt)}</p>
+                      <p className="font-medium text-[var(--color-text)] break-words">{n.fromUsername}</p>
+                      <p className="text-sm text-[var(--color-text)] opacity-70">blinked you · {formatTime(n.createdAt)}</p>
                     </div>
                   </button>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={(e) => handleBlinkBack(e, n.id, n.fromUserId, n.fromUsername)}
-                      className="px-4 py-2 rounded-xl text-sm font-medium bg-[#d4b483]/20 text-[#d4b483] border border-[#d4b483]/30 hover:bg-[#d4b483]/30"
+                      className="px-4 py-2 rounded-xl text-sm font-medium bg-[var(--color-gold)]/20 text-[var(--color-gold)] border border-[var(--color-gold)]/30 hover:bg-[var(--color-gold)]/30"
                     >
                       Blink back
                     </button>
                     <button
                       type="button"
                       onClick={(e) => handleReject(e, n.id)}
-                      className="px-4 py-2 rounded-xl text-sm font-medium bg-white/5 text-[#a3a3a3] border border-white/10 hover:bg-white/10"
+                      className="px-4 py-2 rounded-xl text-sm font-medium bg-white/5 text-[var(--color-text)] opacity-80 border border-white/10 hover:bg-white/10"
                     >
                       Reject
                     </button>

@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { useFeed } from '../context/FeedContext';
+import { useBookmark } from '../context/BookmarkContext';
 import { MOCK_USERS, MOCK_MATCH_INSIGHTS } from '../mock/data';
 import { ProfileModal } from '../components/ProfileModal';
 import { PersonalDetails } from '../components/PersonalDetails';
 import { motion, AnimatePresence } from 'motion/react';
-import { Heart, X, ChevronRight } from 'lucide-react';
+import { Heart, X, ChevronRight, Bookmark } from 'lucide-react';
 import type { MatchInsight } from '../types';
 
 const people = MOCK_USERS.filter((u) => u.id !== 'me');
 
 export function MatchPage() {
   const { signals } = useFeed();
+  const { isMatchBookmarked, toggleMatch } = useBookmark();
   const [stackIndex, setStackIndex] = useState(0);
   const [swipeDir, setSwipeDir] = useState<'left' | 'right' | null>(null);
   const [profileUser, setProfileUser] = useState<typeof people[0] | null>(null);
@@ -18,6 +20,7 @@ export function MatchPage() {
   const current = people[stackIndex];
   const currentSignals = current ? signals.filter((s) => s.authorId === current.id).slice(0, 1) : [];
   const insight: MatchInsight | undefined = current ? MOCK_MATCH_INSIGHTS[current.id] : undefined;
+  const matchBookmarked = current ? isMatchBookmarked(current.id) : false;
 
   const handleSwipe = (direction: 'left' | 'right') => {
     setSwipeDir(direction);
@@ -31,11 +34,11 @@ export function MatchPage() {
     return (
       <div className="px-4 md:px-6 pb-6 flex flex-col items-center justify-center min-h-[50vh]">
         <p className="text-[#a3a3a3] text-center mb-4">No more cards for now.</p>
-        <button
-          type="button"
-          onClick={() => setStackIndex(0)}
-          className="px-4 py-2 rounded-xl bg-[#d4b483]/20 text-[#d4b483]"
-        >
+          <button
+            type="button"
+            onClick={() => setStackIndex(0)}
+            className="px-4 py-2 rounded-xl bg-[var(--color-gold)]/20 text-[var(--color-gold)]"
+          >
           Reset
         </button>
       </div>
@@ -61,55 +64,78 @@ export function MatchPage() {
               }}
               exit={{ opacity: 0, x: swipeDir === 'left' ? -400 : 400 }}
               transition={{ type: 'spring', damping: 25 }}
-              className="absolute inset-0 rounded-3xl bg-[#1a1a1a] border border-white/10 overflow-hidden flex flex-col p-6"
+              className="absolute inset-0 rounded-3xl overflow-hidden flex flex-col p-4 border border-white/10"
+              style={{ backgroundColor: 'var(--color-surface)' }}
             >
-              <div className="flex items-center justify-between w-full shrink-0 mb-2">
+              {/* Row 1 (top): Bookmark icon (left) | Saved word (right when bookmarked) */}
+              <div className="flex items-center justify-between w-full shrink-0 mb-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => toggleMatch(current.id)}
+                  className="p-1.5 rounded-lg outline-none ring-0 border-0 shrink-0 hover:bg-white/10 transition-colors"
+                  style={{ color: matchBookmarked ? 'var(--color-gold)' : '#a3a3a3' }}
+                  title={matchBookmarked ? 'Remove bookmark' : 'Bookmark'}
+                >
+                  <Bookmark className={`w-4 h-4 ${matchBookmarked ? 'fill-[var(--color-gold)]' : ''}`} />
+                </button>
+                {matchBookmarked && (
+                  <span className="px-2 py-1 rounded-full text-[10px] font-mono uppercase shrink-0" style={{ backgroundColor: 'rgba(var(--color-gold-rgb), 0.2)', color: 'var(--color-gold)', border: '1px solid rgba(var(--color-gold-rgb), 0.3)' }}>Saved</span>
+                )}
+              </div>
+              {/* Row 2: View profile | Match rate */}
+              <div className="flex items-center justify-between w-full shrink-0 mb-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setProfileUser(current)}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#d4b483]/20 text-[#d4b483] border border-[#d4b483]/30 text-sm font-medium hover:bg-[#d4b483]/30 z-10"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium z-10 outline-none ring-0 border-0 transition-colors shrink-0"
+                  style={{ backgroundColor: 'rgba(var(--color-gold-rgb), 0.2)', color: 'var(--color-gold)' }}
+                  onMouseOver={(e) => { e.currentTarget.style.backgroundColor = 'rgba(var(--color-gold-rgb), 0.3)'; }}
+                  onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'rgba(var(--color-gold-rgb), 0.2)'; }}
                 >
                   View profile
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-4 h-4 shrink-0" />
                 </button>
                 {insight && (
-                  <div className="px-3 py-1.5 rounded-full bg-[#d4b483]/20 border border-[#d4b483]/40">
-                    <span className="text-[#d4b483] font-bold">{insight.compatibilityScore}%</span>
+                  <div className="px-3 py-1.5 rounded-full shrink-0" style={{ backgroundColor: 'rgba(var(--color-gold-rgb), 0.2)', border: '1px solid rgba(var(--color-gold-rgb), 0.4)' }}>
+                    <span className="font-bold text-sm" style={{ color: 'var(--color-gold)' }}>{insight.compatibilityScore}%</span>
                     <span className="text-[#a3a3a3] text-xs ml-1">match</span>
                   </div>
                 )}
               </div>
-              <div className="flex flex-col items-center flex-1 min-h-0">
-                <div className="w-28 h-28 rounded-full border-4 border-[#d4b483]/30 flex items-center justify-center overflow-hidden shrink-0 bg-[#d4b483]/10">
+              {/* Scrollable content so it fits in box */}
+              <div className="flex flex-col items-center flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+                <div className="w-20 h-20 rounded-full border-2 border-[var(--color-gold)]/30 flex items-center justify-center overflow-hidden shrink-0 bg-[var(--color-gold)]/10">
                   {current.profileImageUrl ? (
                     <img src={current.profileImageUrl} alt="" className="w-full h-full object-cover" />
                   ) : (
-                    <span className="text-4xl font-serif font-bold text-[#d4b483]">{current.username.slice(0, 1)}</span>
+                    <span className="text-2xl font-serif font-bold text-[var(--color-gold)]">{current.username.slice(0, 1)}</span>
                   )}
                 </div>
-                <h3 className="text-xl font-serif font-bold text-white mt-4 text-center">{current.username}</h3>
-                <p className="text-[#d4b483] font-mono text-sm">{current.mbti}</p>
+                <h3 className="text-lg font-serif font-bold text-white mt-2 text-center truncate max-w-full">{current.username}</h3>
+                <p className="text-[var(--color-gold)] font-mono text-xs">{current.mbti}</p>
                 {(current.hairColor || current.eyeColor || current.bodyType) && (
-                  <p className="text-xs text-[#a3a3a3] mt-1 text-center">
+                  <p className="text-[10px] text-[#a3a3a3] mt-0.5 text-center line-clamp-1 max-w-full">
                     {[current.hairColor, current.eyeColor, current.bodyType].filter(Boolean).join(' · ')}
                   </p>
                 )}
-                {current.bio && <p className="text-sm text-[#e5e5e5] mt-1 text-center line-clamp-2">{current.bio}</p>}
+                {current.bio && <p className="text-xs text-[#e5e5e5] mt-0.5 text-center line-clamp-2 max-w-full px-1">{current.bio}</p>}
                 {current.depthScore != null && (
-                  <p className="text-xs text-[#a3a3a3] mt-1">Depth: {current.depthScore}%</p>
+                  <p className="text-[10px] text-[#a3a3a3] mt-0.5">Depth: {current.depthScore}%</p>
                 )}
-                <PersonalDetails user={current} variant="compact" />
+                <div className="w-full mt-1 shrink-0">
+                  <PersonalDetails user={current} variant="compact" />
+                </div>
                 {currentSignals[0] && (
-                  <p className="text-sm text-[#a3a3a3] mt-3 line-clamp-2 text-center">"{currentSignals[0].body.slice(0, 80)}…"</p>
+                  <p className="text-xs text-[#a3a3a3] mt-1 line-clamp-2 text-center max-w-full px-1">"{currentSignals[0].body.slice(0, 60)}…"</p>
                 )}
                 {insight && insight.reasoning.length > 0 && (
-                  <div className="mt-4 pt-3 border-t border-white/10 w-full">
-                    <p className="text-xs font-mono text-[#d4b483] uppercase tracking-wider mb-2">Why you might match</p>
-                    <ul className="space-y-1">
-                      {insight.reasoning.slice(0, 2).map((r, i) => (
-                        <li key={i} className="text-xs text-[#e5e5e5] flex items-start gap-2">
-                          <span className="text-[#d4b483] mt-0.5">•</span>
-                          <span className="line-clamp-2">{r}</span>
+                  <div className="mt-2 pt-2 border-t border-white/10 w-full shrink-0">
+                    <p className="text-[10px] font-mono text-[var(--color-gold)] uppercase tracking-wider mb-1">Why you might match</p>
+                    <ul className="space-y-0.5">
+                      {insight.reasoning.slice(0, 1).map((r, i) => (
+                        <li key={i} className="text-[10px] text-[#e5e5e5] flex items-start gap-1.5">
+                          <span className="text-[var(--color-gold)] mt-0.5 shrink-0">•</span>
+                          <span className="line-clamp-2 break-words">{r}</span>
                         </li>
                       ))}
                     </ul>
@@ -124,14 +150,14 @@ export function MatchPage() {
           <button
             type="button"
             onClick={() => handleSwipe('left')}
-            className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-red-500/20 hover:text-red-400 transition-colors"
+            className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-red-500/20 hover:text-red-400 transition-colors outline-none focus:outline-none focus:ring-0 border-0"
           >
             <X className="w-8 h-8" />
           </button>
           <button
             type="button"
             onClick={() => handleSwipe('right')}
-            className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-[#d4b483]/30 hover:text-[#d4b483] transition-colors"
+            className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] transition-colors outline-none focus:outline-none focus:ring-0 border-0 hover:bg-[var(--color-gold)]/30 hover:text-[var(--color-gold)]"
           >
             <Heart className="w-8 h-8" />
           </button>

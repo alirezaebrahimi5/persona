@@ -24,7 +24,7 @@ export function ChatPage() {
   }, [userId, unlockedByBlinkBack]);
 
   const messages = (userId && MOCK_CHATS[userId]) || [];
-  const profileUser = userId ? MOCK_USERS.find((u) => u.id === userId) ?? null;
+  const profileUser = userId ? (MOCK_USERS.find((u) => u.id === userId) ?? null) : null;
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -32,12 +32,12 @@ export function ChatPage() {
 
   if (!match) {
     return (
-      <div className="px-4 py-8 text-center text-[#a3a3a3]">
+      <div className="px-4 py-8 text-center text-[var(--color-text)] opacity-80">
         Conversation not unlocked.
         <button
           type="button"
           onClick={() => navigate('/chat')}
-          className="block mt-4 text-[#d4b483] hover:underline"
+          className="block mt-4 text-[var(--color-gold)] hover:underline"
         >
           Back to chat
         </button>
@@ -57,7 +57,7 @@ export function ChatPage() {
         <button
           type="button"
           onClick={() => navigate('/chat')}
-          className="p-2 rounded-lg hover:bg-white/10 text-[#a3a3a3]"
+          className="p-2 rounded-lg hover:bg-white/10 text-[var(--color-text)] opacity-80"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -66,8 +66,8 @@ export function ChatPage() {
           onClick={() => profileUser && setShowProfile(true)}
           className="flex-1 min-w-0 text-left"
         >
-          <p className="font-medium text-white">{match.username}</p>
-          <p className="text-xs text-[#d4b483] font-mono">{match.mbti}</p>
+          <p className="font-medium text-[var(--color-text)]">{match.username}</p>
+          <p className="text-xs text-[var(--color-gold)] font-mono">{match.mbti}</p>
         </button>
       </div>
       {showProfile && profileUser && (
@@ -82,8 +82,8 @@ export function ChatPage() {
             <div
               className={`max-w-[85%] rounded-2xl px-4 py-2 ${
                 msg.senderId === 'me'
-                  ? 'bg-[#d4b483]/20 text-white'
-                  : 'bg-white/10 text-[#e5e5e5]'
+                  ? 'bg-[var(--color-gold)]/20 text-[var(--color-text)]'
+                  : 'bg-white/10 text-[var(--color-text)]'
               }`}
             >
               <p className="text-sm">{msg.text}</p>
@@ -105,12 +105,12 @@ export function ChatPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Message..."
-            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#d4b483]/50"
+            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[var(--color-text)] placeholder:text-white/30 focus:outline-none focus:border-[var(--color-gold)]/50"
           />
           <button
             type="submit"
             disabled={!input.trim()}
-            className="p-3 rounded-xl bg-[#d4b483]/20 text-[#d4b483] hover:bg-[#d4b483]/30 disabled:opacity-50 transition-colors"
+            className="p-3 rounded-xl bg-[var(--color-gold)]/20 text-[var(--color-gold)] hover:bg-[var(--color-gold)]/30 disabled:opacity-50 transition-colors"
           >
             <Send className="w-5 h-5" />
           </button>

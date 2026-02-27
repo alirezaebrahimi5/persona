@@ -2,17 +2,20 @@ import { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useFeed } from '../context/FeedContext';
 import { useQuoteModal } from '../context/QuoteModalContext';
+import { useBookmark } from '../context/BookmarkContext';
 import { SignalCard, QuoteCard } from '../components/SignalCard';
 import { QUOTE_INTENT_LABELS } from '../types';
-import { ArrowLeft, Quote } from 'lucide-react';
+import { ArrowLeft, Quote, Bookmark } from 'lucide-react';
 
 export function SignalDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { signals, getQuotes } = useFeed();
   const { openQuoteModal } = useQuoteModal();
+  const { isSignalBookmarked, toggleSignal } = useBookmark();
 
   const signal = id ? signals.find((s) => s.id === id) : null;
+  const bookmarked = signal ? isSignalBookmarked(signal.id) : false;
   const quotes = id ? getQuotes(id) : [];
 
   useEffect(() => {
@@ -36,14 +39,25 @@ export function SignalDetailPage() {
 
   return (
     <div className="px-4 md:px-6 pb-6">
-      <button
-        type="button"
-        onClick={() => navigate(-1)}
-        className="flex items-center gap-2 text-[#a3a3a3] hover:text-white mb-4"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Back
-      </button>
+      <div className="flex items-center justify-between mb-4">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-2 text-[#a3a3a3] hover:text-white"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back
+        </button>
+        <button
+          type="button"
+          onClick={() => signal && toggleSignal(signal.id)}
+          className="flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 text-[#a3a3a3] hover:bg-white/5 hover:text-[var(--color-gold)] transition-colors"
+          title={bookmarked ? 'Remove bookmark' : 'Bookmark'}
+        >
+          <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-[var(--color-gold)]' : ''}`} />
+          {bookmarked ? 'Saved' : 'Save'}
+        </button>
+      </div>
 
       <SignalCard signal={signal} showFull />
 
@@ -55,7 +69,7 @@ export function SignalDetailPage() {
           <button
             type="button"
             onClick={() => openQuoteModal(signal.id)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-white/20 text-sm text-[#d4b483] hover:bg-white/5 transition-colors"
+            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-white/20 text-sm text-[var(--color-gold)] hover:bg-white/5 transition-colors"
           >
             <Quote className="w-4 h-4" />
             Quote with intent

@@ -51,8 +51,8 @@ export function AppLayout() {
   const pageTitle = getPageTitle(pathname);
 
   return (
-    <div className="h-screen bg-[#0a0a0a] text-[#e5e5e5] flex flex-col overflow-hidden">
-      <header className="sticky top-0 z-30 flex items-center justify-between p-4 md:p-6 border-b border-white/10 bg-[#0a0a0a]/95 backdrop-blur-md shrink-0">
+    <div className="h-screen text-[#e5e5e5] flex flex-col overflow-hidden" style={{ backgroundColor: 'var(--color-bg)' }}>
+      <header className="sticky top-0 z-30 flex items-center justify-between p-4 md:p-6 border-b border-white/10 backdrop-blur-md shrink-0" style={{ backgroundColor: 'var(--color-bg)' }}>
         <h1 className="text-xl font-serif font-bold tracking-tight text-white">
           {pageTitle}
         </h1>
@@ -60,7 +60,7 @@ export function AppLayout() {
           <button
             type="button"
             onClick={() => navigate('/explore', { state: { openSearch: true } })}
-            className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-white/15 hover:text-[#d4b483] transition-colors"
+            className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-white/15 hover:text-[var(--color-gold)] transition-colors"
             aria-label="Search"
           >
             <Search className="w-4 h-4" />
@@ -78,7 +78,7 @@ export function AppLayout() {
           <button
             type="button"
             onClick={() => navigate('/notif')}
-            className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-white/15 transition-colors relative"
+            className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-white/15 hover:text-[var(--color-gold)] transition-colors relative"
             aria-label="Notifications"
           >
             <Bell className="w-4 h-4" />
@@ -86,7 +86,7 @@ export function AppLayout() {
           <button
             type="button"
             onClick={() => navigate('/profile')}
-            className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-white/15 transition-colors"
+            className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-white/15 hover:text-[var(--color-gold)] transition-colors"
             aria-label="Profile"
           >
             <User className="w-4 h-4" />
@@ -109,7 +109,7 @@ export function AppLayout() {
         <div
           className="flex items-center justify-around h-14 px-2 rounded-2xl max-w-md w-full border border-white/10 shadow-2xl"
           style={{
-            background: 'rgba(26, 26, 26, 0.72)',
+            background: 'var(--color-tabbar-bg)',
             backdropFilter: 'saturate(180%) blur(20px)',
             WebkitBackdropFilter: 'saturate(180%) blur(20px)',
           }}
@@ -126,10 +126,10 @@ export function AppLayout() {
                 }`}
               >
                 <Icon
-                  className={`w-6 h-6 ${active ? 'text-[#d4b483]' : 'text-[#a3a3a3]'}`}
+                  className={`w-6 h-6 ${active ? 'text-[var(--color-gold)]' : 'text-[#a3a3a3]'}`}
                 />
                 <span
-                  className={`text-[10px] font-medium ${active ? 'text-[#d4b483]' : 'text-[#a3a3a3]'}`}
+                  className={`text-[10px] font-medium ${active ? 'text-[var(--color-gold)]' : 'text-[#a3a3a3]'}`}
                 >
                   {label}
                 </span>

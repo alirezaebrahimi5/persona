@@ -110,45 +110,45 @@ export function SearchFindPanel() {
       {mainTab === 'search' ? (
         <>
           <div className="relative mb-4 mt-2">
-            <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#a3a3a3]" />
+            <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--color-text)] opacity-70" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Signals, people, ideas..."
-              className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#d4b483]/50"
+              className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-[var(--color-text)] placeholder:text-white/30 focus:outline-none focus:border-[var(--color-gold)]/50"
             />
           </div>
           <button
             type="button"
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 text-sm text-[#a3a3a3] hover:text-[#d4b483] mb-4"
+            className="flex items-center gap-2 text-sm text-[var(--color-text)] opacity-80 hover:text-[var(--color-gold)] mb-4"
           >
             <SlidersHorizontal className="w-4 h-4" />
             Advanced filters
           </button>
           {showFilters && (
             <div className="rounded-2xl bg-white/5 border border-white/10 p-4 mb-6 space-y-4">
-              <p className="text-xs font-mono text-[#737373] uppercase tracking-wider border-b border-white/10 pb-2 mb-1">Location &amp; basics</p>
+              <p className="text-xs font-mono text-[var(--color-text)] opacity-70 uppercase tracking-wider border-b border-white/10 pb-2 mb-1">Location &amp; basics</p>
               <div>
-                <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">Distance: {distanceKm} km</label>
-                <input type="range" min={5} max={200} value={distanceKm} onChange={(e) => setDistanceKm(Number(e.target.value))} className="w-full accent-[#d4b483]" />
+                <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Distance: {distanceKm} km</label>
+                <input type="range" min={5} max={200} value={distanceKm} onChange={(e) => setDistanceKm(Number(e.target.value))} className="w-full accent-[var(--color-gold)]" />
               </div>
               <div>
-                <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">Age range: {ageMin} – {ageMax}</label>
+                <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Age range: {ageMin} – {ageMax}</label>
                 <div className="space-y-2">
                   <div>
-                    <span className="text-[#737373] text-xs">Min: {ageMin}</span>
-                    <input type="range" min={18} max={99} value={ageMin} onChange={(e) => setAgeMin(Math.min(Number(e.target.value), ageMax))} className="w-full h-2 accent-[#d4b483]" />
+                    <span className="text-[var(--color-text)] opacity-70 text-xs">Min: {ageMin}</span>
+                    <input type="range" min={18} max={99} value={ageMin} onChange={(e) => setAgeMin(Math.min(Number(e.target.value), ageMax))} className="w-full h-2 accent-[var(--color-gold)]" />
                   </div>
                   <div>
-                    <span className="text-[#737373] text-xs">Max: {ageMax}</span>
-                    <input type="range" min={18} max={99} value={ageMax} onChange={(e) => setAgeMax(Math.max(Number(e.target.value), ageMin))} className="w-full h-2 accent-[#d4b483]" />
+                    <span className="text-[var(--color-text)] opacity-70 text-xs">Max: {ageMax}</span>
+                    <input type="range" min={18} max={99} value={ageMax} onChange={(e) => setAgeMax(Math.max(Number(e.target.value), ageMin))} className="w-full h-2 accent-[var(--color-gold)]" />
                   </div>
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">Looking for</label>
+                <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Looking for</label>
                 <select value={lookingForFilter} onChange={(e) => setLookingForFilter(e.target.value)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
                   <option value="">Any</option>
                   <option value="Relationship">Relationship</option>
@@ -157,7 +157,7 @@ export function SearchFindPanel() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">Relationship goal</label>
+                <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Relationship goal</label>
                 <select value={relationshipGoalFilter} onChange={(e) => setRelationshipGoalFilter(e.target.value)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
                   <option value="">Any</option>
                   {RELATIONSHIP_GOALS.map((g) => (
@@ -166,9 +166,9 @@ export function SearchFindPanel() {
                 </select>
               </div>
 
-              <p className="text-xs font-mono text-[#737373] uppercase tracking-wider border-b border-white/10 pb-2 mb-1 pt-2">Personality &amp; depth</p>
+              <p className="text-xs font-mono text-[var(--color-text)] opacity-70 uppercase tracking-wider border-b border-white/10 pb-2 mb-1 pt-2">Personality &amp; depth</p>
               <div>
-                <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">MBTI type</label>
+                <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">MBTI type</label>
                 <select value={mbtiFilter} onChange={(e) => setMbtiFilter(e.target.value)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
                   <option value="">Any</option>
                   {MBTI_OPTIONS.map((m) => (
@@ -177,26 +177,26 @@ export function SearchFindPanel() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">Min depth score: {minDepthScore}%</label>
-                <input type="range" min={0} max={100} value={minDepthScore} onChange={(e) => setMinDepthScore(Number(e.target.value))} className="w-full accent-[#d4b483]" />
+                <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Min depth score: {minDepthScore}%</label>
+                <input type="range" min={0} max={100} value={minDepthScore} onChange={(e) => setMinDepthScore(Number(e.target.value))} className="w-full accent-[var(--color-gold)]" />
               </div>
 
-              <p className="text-xs font-mono text-[#737373] uppercase tracking-wider border-b border-white/10 pb-2 mb-1 pt-2">People only</p>
+              <p className="text-xs font-mono text-[var(--color-text)] opacity-70 uppercase tracking-wider border-b border-white/10 pb-2 mb-1 pt-2">People only</p>
               <div>
-                <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">Profile photo</label>
+                <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Profile photo</label>
                 <select value={hasPhotoFilter} onChange={(e) => setHasPhotoFilter(e.target.value as 'any' | 'yes')} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
                   <option value="any">Any</option>
                   <option value="yes">Has photo</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">Language</label>
+                <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Language</label>
                 <input type="text" value={languageFilter} onChange={(e) => setLanguageFilter(e.target.value)} placeholder="e.g. English" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white placeholder:text-white/30 text-sm" />
               </div>
 
-              <p className="text-xs font-mono text-[#737373] uppercase tracking-wider border-b border-white/10 pb-2 mb-1 pt-2">Signals sort</p>
+              <p className="text-xs font-mono text-[var(--color-text)] opacity-70 uppercase tracking-wider border-b border-white/10 pb-2 mb-1 pt-2">Signals sort</p>
               <div>
-                <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">Order by</label>
+                <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Order by</label>
                 <select value={signalSort} onChange={(e) => setSignalSort(e.target.value as typeof signalSort)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
                   {SIGNAL_SORT_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>{opt.label}</option>
@@ -206,21 +206,21 @@ export function SearchFindPanel() {
             </div>
           )}
           <div className="flex gap-2 mb-6">
-            <button type="button" onClick={() => setActiveTab('signals')} className={`px-4 py-2 rounded-xl text-sm ${activeTab === 'signals' ? 'bg-[#d4b483]/20 text-[#d4b483]' : 'bg-white/5 text-[#a3a3a3]'}`}>Signals</button>
-            <button type="button" onClick={() => setActiveTab('people')} className={`px-4 py-2 rounded-xl text-sm ${activeTab === 'people' ? 'bg-[#d4b483]/20 text-[#d4b483]' : 'bg-white/5 text-[#a3a3a3]'}`}>People</button>
+            <button type="button" onClick={() => setActiveTab('signals')} className={`px-4 py-2 rounded-xl text-sm ${activeTab === 'signals' ? 'bg-[var(--color-gold)]/20 text-[var(--color-gold)]' : 'bg-white/5 text-[var(--color-text)] opacity-80'}`}>Signals</button>
+            <button type="button" onClick={() => setActiveTab('people')} className={`px-4 py-2 rounded-xl text-sm ${activeTab === 'people' ? 'bg-[var(--color-gold)]/20 text-[var(--color-gold)]' : 'bg-white/5 text-[var(--color-text)] opacity-80'}`}>People</button>
           </div>
           {activeTab === 'signals' ? (
             <div className="space-y-4">
-              {filteredSignals.length === 0 ? <p className="text-[#a3a3a3] text-sm py-8 text-center">No signals match.</p> : filteredSignals.map((signal) => <SignalCard key={signal.id} signal={signal} />)}
+              {filteredSignals.length === 0 ? <p className="text-[var(--color-text)] opacity-80 text-sm py-8 text-center">No signals match.</p> : filteredSignals.map((signal) => <SignalCard key={signal.id} signal={signal} />)}
             </div>
           ) : (
             <div className="space-y-2">
               {filteredPeople.map((user) => (
                 <button key={user.id} type="button" onClick={() => navigate(`/profile/${user.id}`)} className="w-full flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-left">
-                  <div className="w-12 h-12 rounded-full bg-[#d4b483]/20 flex items-center justify-center"><User className="w-6 h-6 text-[#d4b483]" /></div>
+                  <div className="w-12 h-12 rounded-full bg-[var(--color-gold)]/20 flex items-center justify-center"><User className="w-6 h-6 text-[var(--color-gold)]" /></div>
                   <div>
-                    <p className="font-medium text-white">{user.username}</p>
-                    <p className="text-xs text-[#d4b483] font-mono">{user.mbti}</p>
+                    <p className="font-medium text-[var(--color-text)]">{user.username}</p>
+                    <p className="text-xs text-[var(--color-gold)] font-mono">{user.mbti}</p>
                   </div>
                 </button>
               ))}
@@ -229,7 +229,7 @@ export function SearchFindPanel() {
         </>
       ) : (
         <div className="flex flex-col items-center">
-          <p className="text-[#a3a3a3] text-sm mb-6 w-full text-left">
+          <p className="text-[var(--color-text)] opacity-80 text-sm mb-6 w-full text-left">
             Radar of people and signals nearby. Tap a dot to view profile.
           </p>
           <div className="relative w-72 h-72 mb-8">
@@ -243,31 +243,31 @@ export function SearchFindPanel() {
               <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5" />
               <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5" />
               <circle cx="50" cy="50" r="15" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5" />
-              <motion.circle cx="50" cy="50" r="4" fill="#d4b483" opacity="0.8" animate={{ opacity: [0.8, 0.4, 0.8] }} transition={{ duration: 2, repeat: Infinity }} />
+              <motion.circle cx="50" cy="50" r="4" fill="var(--color-gold)" opacity="0.8" animate={{ opacity: [0.8, 0.4, 0.8] }} transition={{ duration: 2, repeat: Infinity }} />
               {people.map((user, i) => {
                 const { x, y } = getRadarPosition(i, people.length);
                 return (
                   <g key={user.id} style={{ cursor: 'pointer' }} onClick={() => navigate(`/profile/${user.id}`)}>
-                    <motion.circle cx={x} cy={y} r="5" fill="#d4b483" fillOpacity="0.4" animate={{ r: [5, 6, 5] }} transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }} />
+                    <motion.circle cx={x} cy={y} r="5" fill="var(--color-gold)" fillOpacity="0.4" animate={{ r: [5, 6, 5] }} transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }} />
                   </g>
                 );
               })}
             </motion.svg>
           </div>
           <div className="w-full space-y-4">
-            <p className="text-xs font-mono text-[#a3a3a3] uppercase tracking-wider">People nearby</p>
+            <p className="text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider">People nearby</p>
             {people.slice(0, 5).map((user) => (
               <motion.button key={user.id} type="button" onClick={() => navigate(`/profile/${user.id}`)} className="w-full flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-left" whileTap={{ scale: 0.98 }}>
-                <div className="w-12 h-12 rounded-full bg-[#d4b483]/20 flex items-center justify-center shrink-0 text-[#d4b483] font-serif font-bold">{user.username.slice(0, 1)}</div>
+                <div className="w-12 h-12 rounded-full bg-[var(--color-gold)]/20 flex items-center justify-center shrink-0 text-[var(--color-gold)] font-serif font-bold">{user.username.slice(0, 1)}</div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-white">{user.username}</p>
-                  <p className="text-xs text-[#d4b483] font-mono">{user.mbti}</p>
+                  <p className="font-medium text-[var(--color-text)]">{user.username}</p>
+                  <p className="text-xs text-[var(--color-gold)] font-mono">{user.mbti}</p>
                 </div>
-                <p className="text-xs text-[#a3a3a3]">{user.depthScore ?? 0}% match</p>
+                <p className="text-xs text-[var(--color-text)] opacity-80">{user.depthScore ?? 0}% match</p>
               </motion.button>
             ))}
-            <p className="text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mt-6">Signals nearby</p>
-            {signalsNearby.length === 0 ? <p className="text-[#a3a3a3] text-sm py-4">No signals nearby.</p> : signalsNearby.map((signal) => <SignalCard key={signal.id} signal={signal} />)}
+            <p className="text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mt-6">Signals nearby</p>
+            {signalsNearby.length === 0 ? <p className="text-[var(--color-text)] opacity-80 text-sm py-4">No signals nearby.</p> : signalsNearby.map((signal) => <SignalCard key={signal.id} signal={signal} />)}
           </div>
         </div>
       )}

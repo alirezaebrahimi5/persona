@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-gold: #d4b483;
+  --color-gold-rgb: 212, 180, 131;
+  --color-bg: #0a0a0a;
+  --color-surface: #1a1a1a;
+  --color-tabbar-bg: #0a0a0a;
+  --color-text: #e5e5e5;
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
@@ -15,13 +24,32 @@
     height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
-    background-color: #0a0a0a;
-    color: #e5e5e5;
+    background-color: var(--color-bg);
+    color: var(--color-text);
   }
   #root {
     min-height: 100%;
     height: 100%;
     overflow: hidden;
+    background-color: var(--color-bg);
+  }
+  /* No default focus ring on buttons (avoids white stroke) */
+  button {
+    outline: none;
+  }
+  button:focus,
+  button:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+  .chart-bar-fill {
+    background-color: rgba(var(--color-gold-rgb), 0.6);
+  }
+  .chart-bar-fill-70 {
+    background-color: rgba(var(--color-gold-rgb), 0.7);
   }
   /* Gold stroke/focus for all form controls (match app design) */
   input,
@@ -36,7 +64,7 @@
   select:focus,
   select:focus-visible {
     outline: none;
-    border-color: rgba(212, 180, 131, 0.55) !important;
-    box-shadow: 0 0 0 1px rgba(212, 180, 131, 0.35) !important;
+    border-color: rgba(var(--color-gold-rgb), 0.55) !important;
+    box-shadow: 0 0 0 1px rgba(var(--color-gold-rgb), 0.35) !important;
   }
 }
