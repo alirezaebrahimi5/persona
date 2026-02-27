@@ -52,7 +52,7 @@ export function SignalCard({ signal, showFull }: SignalCardProps) {
         onClick={() => navigate(`/signal/${signal.id}`)}
       >
         <div className="flex items-center gap-2 mb-3">
-          <span className="font-medium text-white">{signal.authorUsername}</span>
+          <span className="font-medium text-[var(--color-text)]">{signal.authorUsername}</span>
           <span className="text-xs text-[var(--color-gold)] font-mono">{signal.authorMbti}</span>
           <span className="text-xs text-[var(--color-text)] opacity-80 ml-auto">{formatTime(signal.createdAt)}</span>
           <button
@@ -93,7 +93,7 @@ export function SignalCard({ signal, showFull }: SignalCardProps) {
             className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm transition-colors ${
               myVote === type
                 ? 'bg-[var(--color-gold)]/20 text-[var(--color-gold)]'
-                : 'text-[var(--color-text)] opacity-80 hover:bg-white/5 hover:text-white'
+                : 'text-[var(--color-text)] opacity-80 hover:bg-white/5 hover:text-[var(--color-text)]'
             }`}
             title={label}
           >
@@ -107,7 +107,7 @@ export function SignalCard({ signal, showFull }: SignalCardProps) {
             e.stopPropagation();
             openQuoteModal(signal.id);
           }}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-[var(--color-text)] opacity-80 hover:bg-white/5 hover:text-white transition-colors ml-auto"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-[var(--color-text)] opacity-80 hover:bg-white/5 hover:text-[var(--color-text)] transition-colors ml-auto"
           title="Quote with intent"
         >
           <Quote className="w-4 h-4" />
@@ -132,7 +132,7 @@ export function QuoteCard({
   return (
     <div className="pl-4 border-l-2 border-white/10 py-2 my-2">
       <div className="flex items-center gap-2 mb-1">
-        <span className="text-sm font-medium text-white">{authorUsername}</span>
+        <span className="text-sm font-medium text-[var(--color-text)]">{authorUsername}</span>
         <span className="text-xs text-[var(--color-gold)]">{intent}</span>
         <span className="text-xs text-[var(--color-text)] opacity-70 ml-auto">{formatTime(createdAt)}</span>
       </div>

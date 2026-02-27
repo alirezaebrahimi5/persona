@@ -221,7 +221,7 @@ export function ProfilePage() {
       <button
         type="button"
         onClick={() => navigate(-1)}
-        className="flex items-center gap-2 text-[#a3a3a3] hover:text-white mb-4"
+        className="flex items-center gap-2 text-[#a3a3a3] hover:text-[var(--color-text)] mb-4"
       >
         <ArrowLeft className="w-4 h-4" />
         Back
@@ -238,7 +238,7 @@ export function ProfilePage() {
 
       {tab === 'edit' ? (
         <div className="space-y-6 pb-8 mt-4">
-          <h2 className="text-lg font-serif font-bold text-white">Personal data & favorites</h2>
+          <h2 className="text-lg font-serif font-bold text-[var(--color-text)]">Personal data & favorites</h2>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Profile photo</label>
             <div className="flex items-center gap-3">
@@ -254,15 +254,15 @@ export function ProfilePage() {
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Bio (short tagline)</label>
-            <input type="text" value={bio} onChange={(e) => setBio(e.target.value)} placeholder="One line about you" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+            <input type="text" value={bio} onChange={(e) => setBio(e.target.value)} placeholder="One line about you" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Location</label>
-            <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="City or region" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+            <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="City or region" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">About me</label>
-            <textarea value={aboutMe} onChange={(e) => setAboutMe(e.target.value)} rows={3} placeholder="A few lines about you" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm resize-none" />
+            <textarea value={aboutMe} onChange={(e) => setAboutMe(e.target.value)} rows={3} placeholder="A few lines about you" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm resize-none" />
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Looking for</label>
@@ -274,7 +274,7 @@ export function ProfilePage() {
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Relationship goal</label>
-            <select value={relationshipGoal} onChange={(e) => setRelationshipGoal(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm">
+            <select value={relationshipGoal} onChange={(e) => setRelationshipGoal(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] text-sm">
               <option value="">Select</option>
               {RELATIONSHIP_GOAL_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
             </select>
@@ -289,47 +289,47 @@ export function ProfilePage() {
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Interests (comma-separated)</label>
-            <input type="text" value={interests} onChange={(e) => setInterests(e.target.value)} placeholder="e.g. philosophy, tech" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+            <input type="text" value={interests} onChange={(e) => setInterests(e.target.value)} placeholder="e.g. philosophy, tech" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Favorite books</label>
-            <input type="text" value={favoriteBooks} onChange={(e) => setFavoriteBooks(e.target.value)} placeholder="Titles or genres" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+            <input type="text" value={favoriteBooks} onChange={(e) => setFavoriteBooks(e.target.value)} placeholder="Titles or genres" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Favorite movies / shows</label>
-            <input type="text" value={favoriteMovies} onChange={(e) => setFavoriteMovies(e.target.value)} placeholder="Titles or genres" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+            <input type="text" value={favoriteMovies} onChange={(e) => setFavoriteMovies(e.target.value)} placeholder="Titles or genres" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Height</label>
-              <input type="text" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="e.g. 5'10&quot;" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+              <input type="text" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="e.g. 5'10&quot;" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
             </div>
             <div>
               <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Weight</label>
-              <input type="text" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="e.g. 70 kg" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+              <input type="text" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="e.g. 70 kg" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
             </div>
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Gender</label>
-            <select value={gender} onChange={(e) => setGender(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm">
+            <select value={gender} onChange={(e) => setGender(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] text-sm">
               <option value="">Select</option>
               {GENDER_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
             </select>
             {gender === 'Other' && (
-              <input type="text" value={genderOther} onChange={(e) => setGenderOther(e.target.value)} placeholder="Specify" className="w-full mt-2 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+              <input type="text" value={genderOther} onChange={(e) => setGenderOther(e.target.value)} placeholder="Specify" className="w-full mt-2 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
             )}
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Hair color</label>
-              <select value={hairColor} onChange={(e) => setHairColor(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm">
+              <select value={hairColor} onChange={(e) => setHairColor(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] text-sm">
                 <option value="">Select</option>
                 {HAIR_COLOR_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
               </select>
             </div>
             <div>
               <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Eye color</label>
-              <select value={eyeColor} onChange={(e) => setEyeColor(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm">
+              <select value={eyeColor} onChange={(e) => setEyeColor(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] text-sm">
                 <option value="">Select</option>
                 {EYE_COLOR_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
               </select>
@@ -338,17 +338,17 @@ export function ProfilePage() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Body type</label>
-              <select value={bodyType} onChange={(e) => setBodyType(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm">
+              <select value={bodyType} onChange={(e) => setBodyType(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] text-sm">
                 <option value="">Select</option>
                 {BODY_TYPE_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
               </select>
               {bodyType === 'Other' && (
-                <input type="text" value={bodyTypeOther} onChange={(e) => setBodyTypeOther(e.target.value)} placeholder="Specify" className="w-full mt-2 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+                <input type="text" value={bodyTypeOther} onChange={(e) => setBodyTypeOther(e.target.value)} placeholder="Specify" className="w-full mt-2 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
               )}
             </div>
             <div>
               <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Education</label>
-              <select value={education} onChange={(e) => setEducation(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm">
+              <select value={education} onChange={(e) => setEducation(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] text-sm">
                 <option value="">Select</option>
                 {EDUCATION_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
               </select>
@@ -356,7 +356,7 @@ export function ProfilePage() {
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Occupation</label>
-            <input type="text" value={occupation} onChange={(e) => setOccupation(e.target.value)} placeholder="Job or field" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+            <input type="text" value={occupation} onChange={(e) => setOccupation(e.target.value)} placeholder="Job or field" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
           </div>
           <div className="space-y-4">
             <div>
@@ -386,12 +386,12 @@ export function ProfilePage() {
           </div>
           <div>
             <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-1">Religion</label>
-            <select value={religion} onChange={(e) => setReligion(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm">
+            <select value={religion} onChange={(e) => setReligion(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] text-sm">
               <option value="">Select</option>
               {RELIGION_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
             </select>
             {religion === 'Other' && (
-              <input type="text" value={religionOther} onChange={(e) => setReligionOther(e.target.value)} placeholder="Specify" className="w-full mt-2 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+              <input type="text" value={religionOther} onChange={(e) => setReligionOther(e.target.value)} placeholder="Specify" className="w-full mt-2 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
             )}
           </div>
           <div>
@@ -400,16 +400,16 @@ export function ProfilePage() {
               {languages.map((lang) => (
                 <span key={lang} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 text-[#e5e5e5] text-sm">
                   {lang}
-                  <button type="button" onClick={() => removeLanguage(lang)} className="hover:text-white">×</button>
+                  <button type="button" onClick={() => removeLanguage(lang)} className="hover:text-[var(--color-text)]">×</button>
                 </span>
               ))}
             </div>
-            <select value="" onChange={(e) => { const v = e.target.value; if (v) addLanguage(v); e.target.value = ''; }} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm mb-2">
+            <select value="" onChange={(e) => { const v = e.target.value; if (v) addLanguage(v); e.target.value = ''; }} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] text-sm mb-2">
               <option value="">Add a language</option>
               {LANGUAGE_OPTIONS.filter((l) => !languages.includes(l)).map((opt) => <option key={opt} value={opt}>{opt}</option>)}
             </select>
             {languages.includes('Other') && (
-              <input type="text" value={languageOther} onChange={(e) => setLanguageOther(e.target.value)} placeholder="Other (specify)" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-white/30 text-sm" />
+              <input type="text" value={languageOther} onChange={(e) => setLanguageOther(e.target.value)} placeholder="Other (specify)" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
             )}
             {languages.includes('Other') && languageOther && (
               <p className="text-xs text-[#737373] mt-1">Save to store custom language.</p>
@@ -425,7 +425,7 @@ export function ProfilePage() {
             {gallery.map((url, i) => (
               <div key={i} className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white/5 group">
                 <img src={url} alt="" className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/seed/placeholder/400/300'; }} />
-                <button type="button" onClick={() => removeGallery(i)} className="absolute top-1 right-1 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                <button type="button" onClick={() => removeGallery(i)} className="absolute top-1 right-1 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center text-[var(--color-text)] opacity-0 group-hover:opacity-100 transition-opacity">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
@@ -471,7 +471,7 @@ export function ProfilePage() {
           )}
         </div>
         <div className="min-w-0">
-          <h1 className="text-2xl font-serif font-bold text-white">
+          <h1 className="text-2xl font-serif font-bold text-[var(--color-text)]">
             {user?.username}
           </h1>
           <p className="text-[var(--color-gold)] font-mono">{user?.mbti}</p>
@@ -563,55 +563,55 @@ export function ProfilePage() {
       </h2>
       <div className="grid grid-cols-2 gap-3 mb-6">
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-2xl font-bold text-white">{analytics.depthScore}%</p>
+          <p className="text-2xl font-bold text-[var(--color-text)]">{analytics.depthScore}%</p>
           <p className="text-xs text-[#a3a3a3]">Depth score</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-sm font-medium text-white">{user?.psychResults?.attachmentStyle ?? analytics.attachmentStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{user?.psychResults?.attachmentStyle ?? analytics.attachmentStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Attachment style</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-sm font-medium text-white">{user?.psychResults?.conflictStyle ?? analytics.conflictStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{user?.psychResults?.conflictStyle ?? analytics.conflictStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Conflict style</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-sm font-medium text-white">{user?.psychResults?.riskTolerance ?? analytics.riskTolerance}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{user?.psychResults?.riskTolerance ?? analytics.riskTolerance}</p>
           <p className="text-xs text-[#a3a3a3]">Risk tolerance</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-sm font-medium text-white">{analytics.emotionalRegulation}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.emotionalRegulation}</p>
           <p className="text-xs text-[#a3a3a3]">Emotional regulation</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <MessageSquare className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-sm font-medium text-white">{analytics.communicationStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.communicationStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Communication style</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <HeartIcon className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-sm font-medium text-white">{analytics.loveLanguage}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.loveLanguage}</p>
           <p className="text-xs text-[#a3a3a3]">Love language</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-sm font-medium text-white">{analytics.conflictResolution}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.conflictResolution}</p>
           <p className="text-xs text-[#a3a3a3]">Conflict resolution</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-sm font-medium text-white">{analytics.intimacyStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.intimacyStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Intimacy style</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <Target className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-sm font-medium text-white">{analytics.decisionMaking}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.decisionMaking}</p>
           <p className="text-xs text-[#a3a3a3]">Decision making</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <Activity className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-sm font-medium text-white">{analytics.stressResponse}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.stressResponse}</p>
           <p className="text-xs text-[#a3a3a3]">Stress response</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-sm font-medium text-white">{analytics.trustStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.trustStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Trust style</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10 col-span-2" whileHover={{ scale: 1.01 }}>
@@ -631,49 +631,49 @@ export function ProfilePage() {
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <p className="text-xs text-[#a3a3a3] mb-1">Openness</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.opennessScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.opennessScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.opennessScore}%</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <p className="text-xs text-[#a3a3a3] mb-1">Conscientiousness</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.conscientiousnessScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.conscientiousnessScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.conscientiousnessScore}%</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <p className="text-xs text-[#a3a3a3] mb-1">Extraversion</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.extraversionScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.extraversionScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.extraversionScore}%</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <p className="text-xs text-[#a3a3a3] mb-1">Agreeableness</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.agreeablenessScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.agreeablenessScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.agreeablenessScore}%</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <p className="text-xs text-[#a3a3a3] mb-1">Neuroticism</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.neuroticismScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.neuroticismScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.neuroticismScore}%</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <Shield className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-lg font-bold text-white">{analytics.stabilityPotential}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.stabilityPotential}%</p>
           <p className="text-xs text-[#a3a3a3]">Stability potential</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <TrendingUp className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-lg font-bold text-white">{analytics.growthPotential}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.growthPotential}%</p>
           <p className="text-xs text-[#a3a3a3]">Growth potential</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
           <Gauge className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-lg font-bold text-white">{analytics.compatibilityReadiness}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.compatibilityReadiness}%</p>
           <p className="text-xs text-[#a3a3a3]">Compatibility readiness</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-lg font-bold text-white">{analytics.selfAwarenessScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.selfAwarenessScore}%</p>
           <p className="text-xs text-[#a3a3a3]">Self-awareness</p>
         </motion.div>
         <motion.div className="p-4 rounded-xl bg-white/5 border border-white/10" whileHover={{ scale: 1.02 }}>
-          <p className="text-lg font-bold text-white">{analytics.empathyScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.empathyScore}%</p>
           <p className="text-xs text-[#a3a3a3]">Empathy</p>
         </motion.div>
       </div>
@@ -687,7 +687,7 @@ export function ProfilePage() {
           whileHover={{ scale: 1.02 }}
         >
           <Brain className="w-5 h-5 text-[var(--color-gold)] mb-2" />
-          <p className="text-2xl font-bold text-white">{mySignals.length}</p>
+          <p className="text-2xl font-bold text-[var(--color-text)]">{mySignals.length}</p>
           <p className="text-xs text-[#a3a3a3]">Signals posted</p>
         </motion.div>
         <motion.div
@@ -695,7 +695,7 @@ export function ProfilePage() {
           whileHover={{ scale: 1.02 }}
         >
           <Zap className="w-5 h-5 text-[var(--color-gold)] mb-2" />
-          <p className="text-2xl font-bold text-white">{resonatedCount}</p>
+          <p className="text-2xl font-bold text-[var(--color-text)]">{resonatedCount}</p>
           <p className="text-xs text-[#a3a3a3]">Resonances</p>
         </motion.div>
         <motion.div
@@ -703,7 +703,7 @@ export function ProfilePage() {
           whileHover={{ scale: 1.02 }}
         >
           <MessageCircle className="w-5 h-5 text-[var(--color-gold)] mb-2" />
-          <p className="text-2xl font-bold text-white">{challengedCount}</p>
+          <p className="text-2xl font-bold text-[var(--color-text)]">{challengedCount}</p>
           <p className="text-xs text-[#a3a3a3]">Challenges</p>
         </motion.div>
         <motion.div
@@ -711,7 +711,7 @@ export function ProfilePage() {
           whileHover={{ scale: 1.02 }}
         >
           <Heart className="w-5 h-5 text-[var(--color-gold)] mb-2" />
-          <p className="text-2xl font-bold text-white">{analytics.depthScore}</p>
+          <p className="text-2xl font-bold text-[var(--color-text)]">{analytics.depthScore}</p>
           <p className="text-xs text-[#a3a3a3]">Depth score</p>
         </motion.div>
       </div>
@@ -725,7 +725,7 @@ export function ProfilePage() {
         onClick={() => navigate('/profile/tests')}
         className="w-full flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10 mb-4 hover:bg-white/10 transition-colors"
       >
-        <span className="text-white">Take psychological tests</span>
+        <span className="text-[var(--color-text)]">Take psychological tests</span>
         <ArrowRight className="w-5 h-5 text-[var(--color-gold)]" />
       </button>
       {(user?.psychResults && Object.keys(user.psychResults).length > 0) && (
@@ -764,7 +764,7 @@ export function ProfilePage() {
       <button
         type="button"
         onClick={() => navigate('/feed', { state: { tab: 'bookmarks' } })}
-        className="w-full flex items-center gap-3 px-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-left text-[#a3a3a3] hover:bg-white/10 hover:text-white transition-colors mt-4"
+        className="w-full flex items-center gap-3 px-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-left text-[#a3a3a3] hover:bg-white/10 hover:text-[var(--color-text)] transition-colors mt-4"
       >
         <Bookmark className="w-5 h-5 text-[var(--color-gold)]" />
         <span>Saved</span>
@@ -772,7 +772,7 @@ export function ProfilePage() {
       <button
         type="button"
         onClick={() => navigate('/settings')}
-        className="w-full flex items-center gap-3 px-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-left text-[#a3a3a3] hover:bg-white/10 hover:text-white transition-colors mt-2"
+        className="w-full flex items-center gap-3 px-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-left text-[#a3a3a3] hover:bg-white/10 hover:text-[var(--color-text)] transition-colors mt-2"
       >
         <Settings className="w-5 h-5" />
         <span>Settings</span>

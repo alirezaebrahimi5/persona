@@ -33,7 +33,7 @@ export function MatchPage() {
   if (!current) {
     return (
       <div className="px-4 md:px-6 pb-6 flex flex-col items-center justify-center min-h-[50vh]">
-        <p className="text-[#a3a3a3] text-center mb-4">No more cards for now.</p>
+        <p className="text-[var(--color-text)] opacity-70 text-center mb-4">No more cards for now.</p>
           <button
             type="button"
             onClick={() => setStackIndex(0)}
@@ -47,7 +47,7 @@ export function MatchPage() {
 
   return (
     <div className="px-4 md:px-6 pb-6 flex flex-col items-center">
-      <p className="text-[#a3a3a3] text-sm mb-4 w-full text-left">
+      <p className="text-[var(--color-text)] opacity-70 text-sm mb-4 w-full text-left">
         Swipe right to match, left to pass. Unlock chat when you both match or blink each other.
       </p>
 
@@ -64,7 +64,7 @@ export function MatchPage() {
               }}
               exit={{ opacity: 0, x: swipeDir === 'left' ? -400 : 400 }}
               transition={{ type: 'spring', damping: 25 }}
-              className="absolute inset-0 rounded-3xl overflow-hidden flex flex-col p-4 border border-white/10"
+              className="absolute inset-0 rounded-3xl overflow-hidden flex flex-col p-4 border border-[var(--color-border)]"
               style={{ backgroundColor: 'var(--color-surface)' }}
             >
               {/* Row 1 (top): Bookmark icon (left) | Saved word (right when bookmarked) */}
@@ -72,8 +72,8 @@ export function MatchPage() {
                 <button
                   type="button"
                   onClick={() => toggleMatch(current.id)}
-                  className="p-1.5 rounded-lg outline-none ring-0 border-0 shrink-0 hover:bg-white/10 transition-colors"
-                  style={{ color: matchBookmarked ? 'var(--color-gold)' : '#a3a3a3' }}
+                  className="p-1.5 rounded-lg outline-none ring-0 border-0 shrink-0 hover:bg-[var(--color-text)]/10 transition-colors"
+                  style={{ color: matchBookmarked ? 'var(--color-gold)' : 'var(--color-text)', opacity: matchBookmarked ? 1 : 0.7 }}
                   title={matchBookmarked ? 'Remove bookmark' : 'Bookmark'}
                 >
                   <Bookmark className={`w-4 h-4 ${matchBookmarked ? 'fill-[var(--color-gold)]' : ''}`} />
@@ -98,7 +98,7 @@ export function MatchPage() {
                 {insight && (
                   <div className="px-3 py-1.5 rounded-full shrink-0" style={{ backgroundColor: 'rgba(var(--color-gold-rgb), 0.2)', border: '1px solid rgba(var(--color-gold-rgb), 0.4)' }}>
                     <span className="font-bold text-sm" style={{ color: 'var(--color-gold)' }}>{insight.compatibilityScore}%</span>
-                    <span className="text-[#a3a3a3] text-xs ml-1">match</span>
+                    <span className="text-[var(--color-text)] opacity-70 text-xs ml-1">match</span>
                   </div>
                 )}
               </div>
@@ -111,29 +111,29 @@ export function MatchPage() {
                     <span className="text-2xl font-serif font-bold text-[var(--color-gold)]">{current.username.slice(0, 1)}</span>
                   )}
                 </div>
-                <h3 className="text-lg font-serif font-bold text-white mt-2 text-center truncate max-w-full">{current.username}</h3>
+                <h3 className="text-lg font-serif font-bold text-[var(--color-text)] mt-2 text-center truncate max-w-full">{current.username}</h3>
                 <p className="text-[var(--color-gold)] font-mono text-xs">{current.mbti}</p>
                 {(current.hairColor || current.eyeColor || current.bodyType) && (
-                  <p className="text-[10px] text-[#a3a3a3] mt-0.5 text-center line-clamp-1 max-w-full">
+                  <p className="text-[10px] text-[var(--color-text)] opacity-70 mt-0.5 text-center line-clamp-1 max-w-full">
                     {[current.hairColor, current.eyeColor, current.bodyType].filter(Boolean).join(' · ')}
                   </p>
                 )}
-                {current.bio && <p className="text-xs text-[#e5e5e5] mt-0.5 text-center line-clamp-2 max-w-full px-1">{current.bio}</p>}
+                {current.bio && <p className="text-xs text-[var(--color-text)] mt-0.5 text-center line-clamp-2 max-w-full px-1">{current.bio}</p>}
                 {current.depthScore != null && (
-                  <p className="text-[10px] text-[#a3a3a3] mt-0.5">Depth: {current.depthScore}%</p>
+                  <p className="text-[10px] text-[var(--color-text)] opacity-70 mt-0.5">Depth: {current.depthScore}%</p>
                 )}
                 <div className="w-full mt-1 shrink-0">
                   <PersonalDetails user={current} variant="compact" />
                 </div>
                 {currentSignals[0] && (
-                  <p className="text-xs text-[#a3a3a3] mt-1 line-clamp-2 text-center max-w-full px-1">"{currentSignals[0].body.slice(0, 60)}…"</p>
+                  <p className="text-xs text-[var(--color-text)] opacity-70 mt-1 line-clamp-2 text-center max-w-full px-1">"{currentSignals[0].body.slice(0, 60)}…"</p>
                 )}
                 {insight && insight.reasoning.length > 0 && (
-                  <div className="mt-2 pt-2 border-t border-white/10 w-full shrink-0">
+                  <div className="mt-2 pt-2 border-t border-[var(--color-border)] w-full shrink-0">
                     <p className="text-[10px] font-mono text-[var(--color-gold)] uppercase tracking-wider mb-1">Why you might match</p>
                     <ul className="space-y-0.5">
                       {insight.reasoning.slice(0, 1).map((r, i) => (
-                        <li key={i} className="text-[10px] text-[#e5e5e5] flex items-start gap-1.5">
+                        <li key={i} className="text-[10px] text-[var(--color-text)] flex items-start gap-1.5">
                           <span className="text-[var(--color-gold)] mt-0.5 shrink-0">•</span>
                           <span className="line-clamp-2 break-words">{r}</span>
                         </li>
@@ -150,21 +150,21 @@ export function MatchPage() {
           <button
             type="button"
             onClick={() => handleSwipe('left')}
-            className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] hover:bg-red-500/20 hover:text-red-400 transition-colors outline-none focus:outline-none focus:ring-0 border-0"
+            className="w-14 h-14 rounded-full bg-[var(--color-text)]/10 flex items-center justify-center text-[var(--color-text)] opacity-70 hover:bg-red-500/20 hover:text-red-400 transition-colors outline-none focus:outline-none focus:ring-0 border-0"
           >
             <X className="w-8 h-8" />
           </button>
           <button
             type="button"
             onClick={() => handleSwipe('right')}
-            className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-[#a3a3a3] transition-colors outline-none focus:outline-none focus:ring-0 border-0 hover:bg-[var(--color-gold)]/30 hover:text-[var(--color-gold)]"
+            className="w-14 h-14 rounded-full bg-[var(--color-text)]/10 flex items-center justify-center text-[var(--color-text)] opacity-70 transition-colors outline-none focus:outline-none focus:ring-0 border-0 hover:bg-[var(--color-gold)]/30 hover:text-[var(--color-gold)]"
           >
             <Heart className="w-8 h-8" />
           </button>
         </div>
       </div>
 
-      <p className="text-xs text-[#a3a3a3] mt-4">
+      <p className="text-xs text-[var(--color-text)] opacity-70 mt-4">
         Card {stackIndex + 1} of {people.length}
       </p>
 

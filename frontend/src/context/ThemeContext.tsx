@@ -105,6 +105,35 @@ export const THEME_TEMPLATES: Record<string, ThemeColors> = {
     tabBarBg: '#000000',
     textColor: '#ffffff',
   },
+  // Light templates
+  'Light': {
+    gold: '#b8860b',
+    background: '#f5f3ef',
+    surface: '#ffffff',
+    tabBarBg: '#f5f3ef',
+    textColor: '#000000',
+  },
+  'Light warm': {
+    gold: '#c9a227',
+    background: '#faf6f0',
+    surface: '#fffef9',
+    tabBarBg: '#faf6f0',
+    textColor: '#000000',
+  },
+  'Light cool': {
+    gold: '#5b7c99',
+    background: '#f0f2f5',
+    surface: '#ffffff',
+    tabBarBg: '#f0f2f5',
+    textColor: '#000000',
+  },
+  'Light minimal': {
+    gold: '#8c8c8c',
+    background: '#fafafa',
+    surface: '#ffffff',
+    tabBarBg: '#fafafa',
+    textColor: '#000000',
+  },
 };
 
 interface ThemeContextValue {
@@ -126,6 +155,12 @@ function hexToRgb(hex: string): { r: number; g: number; b: number } {
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
 
+function isDarkBackground(hex: string): boolean {
+  const { r, g, b } = hexToRgb(hex);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance < 0.25;
+}
+
 function applyTheme(theme: ThemeColors) {
   const root = document.documentElement;
   const body = document.body;
@@ -136,6 +171,16 @@ function applyTheme(theme: ThemeColors) {
   root.style.setProperty('--color-surface', theme.surface);
   root.style.setProperty('--color-tabbar-bg', theme.tabBarBg);
   root.style.setProperty('--color-text', theme.textColor);
+  // Dark theme: use dark border only (no white stroke). Light theme: subtle dark border.
+  const borderColor = isDarkBackground(theme.background)
+    ? 'rgba(0,0,0,0.5)'
+    : 'rgba(0,0,0,0.12)';
+  root.style.setProperty('--color-border', borderColor);
+  // Subtle fill for inputs/cards: dark on dark theme (no white tint), light on light.
+  const fillSubtle = isDarkBackground(theme.background)
+    ? 'rgba(0,0,0,0.25)'
+    : 'rgba(0,0,0,0.06)';
+  root.style.setProperty('--color-fill-subtle', fillSubtle);
   root.style.backgroundColor = theme.background;
   body.style.backgroundColor = theme.background;
   body.style.color = theme.textColor;

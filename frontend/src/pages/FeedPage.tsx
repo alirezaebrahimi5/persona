@@ -54,7 +54,7 @@ export function FeedPage() {
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-left"
                 >
                   <User className="w-4 h-4 text-[var(--color-gold)]" />
-                  <span className="text-sm text-white">{u.username}</span>
+                  <span className="text-sm text-[var(--color-text)]">{u.username}</span>
                 </button>
               ))}
             </div>
@@ -70,7 +70,7 @@ export function FeedPage() {
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-left"
                 >
                   <User className="w-4 h-4 text-[var(--color-gold)]" />
-                  <span className="text-sm text-white">{u.username}</span>
+                  <span className="text-sm text-[var(--color-text)]">{u.username}</span>
                 </button>
               ))}
             </div>

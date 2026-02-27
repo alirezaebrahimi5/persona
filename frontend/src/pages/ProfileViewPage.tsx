@@ -44,7 +44,7 @@ export function ProfileViewPage() {
       <button
         type="button"
         onClick={() => navigate(-1)}
-        className="flex items-center gap-2 text-[#a3a3a3] hover:text-white mb-6"
+        className="flex items-center gap-2 text-[#a3a3a3] hover:text-[var(--color-text)] mb-6"
       >
         <ArrowLeft className="w-4 h-4" />
         Back
@@ -58,7 +58,7 @@ export function ProfileViewPage() {
           )}
         </div>
         <div className="min-w-0">
-          <h1 className="text-2xl font-serif font-bold text-white">{user.username}</h1>
+          <h1 className="text-2xl font-serif font-bold text-[var(--color-text)]">{user.username}</h1>
           <p className="text-[var(--color-gold)] font-mono">{user.mbti}</p>
           {(user.location || user.birthday) && (
             <p className="text-sm text-[#a3a3a3] mt-1">
@@ -157,55 +157,55 @@ export function ProfileViewPage() {
       </h2>
       <div className="grid grid-cols-2 gap-3 mb-6">
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-2xl font-bold text-white">{analytics.depthScore}%</p>
+          <p className="text-2xl font-bold text-[var(--color-text)]">{analytics.depthScore}%</p>
           <p className="text-xs text-[#a3a3a3]">Depth score</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-sm font-medium text-white">{analytics.attachmentStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.attachmentStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Attachment style</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-sm font-medium text-white">{analytics.conflictStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.conflictStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Conflict style</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-sm font-medium text-white">{analytics.riskTolerance}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.riskTolerance}</p>
           <p className="text-xs text-[#a3a3a3]">Risk tolerance</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-sm font-medium text-white">{analytics.emotionalRegulation}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.emotionalRegulation}</p>
           <p className="text-xs text-[#a3a3a3]">Emotional regulation</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <MessageSquare className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-sm font-medium text-white">{analytics.communicationStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.communicationStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Communication style</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <Heart className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-sm font-medium text-white">{analytics.loveLanguage}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.loveLanguage}</p>
           <p className="text-xs text-[#a3a3a3]">Love language</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-sm font-medium text-white">{analytics.conflictResolution}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.conflictResolution}</p>
           <p className="text-xs text-[#a3a3a3]">Conflict resolution</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-sm font-medium text-white">{analytics.intimacyStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.intimacyStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Intimacy style</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <Target className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-sm font-medium text-white">{analytics.decisionMaking}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.decisionMaking}</p>
           <p className="text-xs text-[#a3a3a3]">Decision making</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <Activity className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-sm font-medium text-white">{analytics.stressResponse}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.stressResponse}</p>
           <p className="text-xs text-[#a3a3a3]">Stress response</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-sm font-medium text-white">{analytics.trustStyle}</p>
+          <p className="text-sm font-medium text-[var(--color-text)]">{analytics.trustStyle}</p>
           <p className="text-xs text-[#a3a3a3]">Trust style</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10 col-span-2">
@@ -225,49 +225,49 @@ export function ProfileViewPage() {
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Openness</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.opennessScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.opennessScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.opennessScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Conscientiousness</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.conscientiousnessScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.conscientiousnessScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.conscientiousnessScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Extraversion</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.extraversionScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.extraversionScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.extraversionScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Agreeableness</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.agreeablenessScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.agreeablenessScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.agreeablenessScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs text-[#a3a3a3] mb-1">Neuroticism</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-1"><div className="h-full rounded-full chart-bar-fill" style={{ width: `${analytics.neuroticismScore}%` }} /></div>
-          <p className="text-lg font-bold text-white">{analytics.neuroticismScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.neuroticismScore}%</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <Shield className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-lg font-bold text-white">{analytics.stabilityPotential}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.stabilityPotential}%</p>
           <p className="text-xs text-[#a3a3a3]">Stability potential</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <TrendingUp className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-lg font-bold text-white">{analytics.growthPotential}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.growthPotential}%</p>
           <p className="text-xs text-[#a3a3a3]">Growth potential</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
           <Gauge className="w-5 h-5 text-[var(--color-gold)] mb-1" />
-          <p className="text-lg font-bold text-white">{analytics.compatibilityReadiness}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.compatibilityReadiness}%</p>
           <p className="text-xs text-[#a3a3a3]">Compatibility readiness</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-lg font-bold text-white">{analytics.selfAwarenessScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.selfAwarenessScore}%</p>
           <p className="text-xs text-[#a3a3a3]">Self-awareness</p>
         </div>
         <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <p className="text-lg font-bold text-white">{analytics.empathyScore}%</p>
+          <p className="text-lg font-bold text-[var(--color-text)]">{analytics.empathyScore}%</p>
           <p className="text-xs text-[#a3a3a3]">Empathy</p>
         </div>
       </div>
@@ -280,7 +280,7 @@ export function ProfileViewPage() {
               className={`flex-1 min-w-[120px] flex items-center justify-center gap-2 py-3.5 rounded-xl border-2 font-medium transition-all ${
                 isFollowing(user.id)
                   ? 'bg-[var(--color-gold)]/25 text-[var(--color-gold)] border-[var(--color-gold)]/40 hover:bg-[var(--color-gold)]/30'
-                  : 'bg-white/10 text-white border-white/20 hover:bg-white/15 hover:border-white/30'
+                  : 'bg-white/10 text-[var(--color-text)] border-white/20 hover:bg-white/15 hover:border-white/30'
               }`}
             >
               <UserPlus className="w-4 h-4" />

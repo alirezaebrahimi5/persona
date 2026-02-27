@@ -116,7 +116,7 @@ export function SearchFindPanel() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Signals, people, ideas..."
-              className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-[var(--color-text)] placeholder:text-white/30 focus:outline-none focus:border-[var(--color-gold)]/50"
+              className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 focus:outline-none focus:border-[var(--color-gold)]/50"
             />
           </div>
           <button
@@ -149,7 +149,7 @@ export function SearchFindPanel() {
               </div>
               <div>
                 <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Looking for</label>
-                <select value={lookingForFilter} onChange={(e) => setLookingForFilter(e.target.value)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
+                <select value={lookingForFilter} onChange={(e) => setLookingForFilter(e.target.value)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-[var(--color-text)] text-sm">
                   <option value="">Any</option>
                   <option value="Relationship">Relationship</option>
                   <option value="Something casual">Something casual</option>
@@ -158,7 +158,7 @@ export function SearchFindPanel() {
               </div>
               <div>
                 <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Relationship goal</label>
-                <select value={relationshipGoalFilter} onChange={(e) => setRelationshipGoalFilter(e.target.value)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
+                <select value={relationshipGoalFilter} onChange={(e) => setRelationshipGoalFilter(e.target.value)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-[var(--color-text)] text-sm">
                   <option value="">Any</option>
                   {RELATIONSHIP_GOALS.map((g) => (
                     <option key={g} value={g}>{g}</option>
@@ -169,7 +169,7 @@ export function SearchFindPanel() {
               <p className="text-xs font-mono text-[var(--color-text)] opacity-70 uppercase tracking-wider border-b border-white/10 pb-2 mb-1 pt-2">Personality &amp; depth</p>
               <div>
                 <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">MBTI type</label>
-                <select value={mbtiFilter} onChange={(e) => setMbtiFilter(e.target.value)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
+                <select value={mbtiFilter} onChange={(e) => setMbtiFilter(e.target.value)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-[var(--color-text)] text-sm">
                   <option value="">Any</option>
                   {MBTI_OPTIONS.map((m) => (
                     <option key={m} value={m}>{m}</option>
@@ -184,20 +184,20 @@ export function SearchFindPanel() {
               <p className="text-xs font-mono text-[var(--color-text)] opacity-70 uppercase tracking-wider border-b border-white/10 pb-2 mb-1 pt-2">People only</p>
               <div>
                 <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Profile photo</label>
-                <select value={hasPhotoFilter} onChange={(e) => setHasPhotoFilter(e.target.value as 'any' | 'yes')} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
+                <select value={hasPhotoFilter} onChange={(e) => setHasPhotoFilter(e.target.value as 'any' | 'yes')} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-[var(--color-text)] text-sm">
                   <option value="any">Any</option>
                   <option value="yes">Has photo</option>
                 </select>
               </div>
               <div>
                 <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Language</label>
-                <input type="text" value={languageFilter} onChange={(e) => setLanguageFilter(e.target.value)} placeholder="e.g. English" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white placeholder:text-white/30 text-sm" />
+                <input type="text" value={languageFilter} onChange={(e) => setLanguageFilter(e.target.value)} placeholder="e.g. English" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-[var(--color-text)] placeholder:text-[var(--color-text)]/30 text-sm" />
               </div>
 
               <p className="text-xs font-mono text-[var(--color-text)] opacity-70 uppercase tracking-wider border-b border-white/10 pb-2 mb-1 pt-2">Signals sort</p>
               <div>
                 <label className="block text-xs font-mono text-[var(--color-text)] opacity-80 uppercase tracking-wider mb-2">Order by</label>
-                <select value={signalSort} onChange={(e) => setSignalSort(e.target.value as typeof signalSort)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white text-sm">
+                <select value={signalSort} onChange={(e) => setSignalSort(e.target.value as typeof signalSort)} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-[var(--color-text)] text-sm">
                   {SIGNAL_SORT_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>{opt.label}</option>
                   ))}

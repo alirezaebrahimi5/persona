@@ -53,11 +53,11 @@ export function ChatPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="shrink-0 flex items-center gap-3 p-4 border-b border-white/10">
+      <div className="shrink-0 flex items-center gap-3 p-4 border-b border-[var(--color-border)]">
         <button
           type="button"
           onClick={() => navigate('/chat')}
-          className="p-2 rounded-lg hover:bg-white/10 text-[var(--color-text)] opacity-80"
+          className="p-2 rounded-lg hover:bg-[var(--color-text)]/10 text-[var(--color-text)] opacity-80"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -82,8 +82,8 @@ export function ChatPage() {
             <div
               className={`max-w-[85%] rounded-2xl px-4 py-2 ${
                 msg.senderId === 'me'
-                  ? 'bg-[var(--color-gold)]/20 text-[var(--color-text)]'
-                  : 'bg-white/10 text-[var(--color-text)]'
+                  ? 'bg-[var(--color-gold)]/25 text-[var(--color-text)] border border-[var(--color-border)]'
+                  : 'bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)]'
               }`}
             >
               <p className="text-sm">{msg.text}</p>
@@ -92,7 +92,7 @@ export function ChatPage() {
         ))}
         <div ref={bottomRef} />
       </div>
-      <div className="shrink-0 p-4 border-t border-white/10">
+      <div className="shrink-0 p-4 border-t border-[var(--color-border)]">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -105,7 +105,7 @@ export function ChatPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Message..."
-            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[var(--color-text)] placeholder:text-white/30 focus:outline-none focus:border-[var(--color-gold)]/50"
+            className="flex-1 border border-[var(--color-border)] rounded-xl px-4 py-3 text-[var(--color-text)] focus:outline-none focus:border-[var(--color-gold)]/50 bg-[var(--color-surface)] placeholder:opacity-50"
           />
           <button
             type="submit"

@@ -9,6 +9,9 @@
   --color-surface: #1a1a1a;
   --color-tabbar-bg: #0a0a0a;
   --color-text: #e5e5e5;
+  /* Dark theme: no white stroke; border is dark. Set by ThemeContext for light. */
+  --color-border: rgba(0,0,0,0.5);
+  --color-fill-subtle: rgba(0,0,0,0.25);
 }
 
 @layer base {
@@ -45,6 +48,40 @@
   .bg-surface {
     background-color: var(--color-surface);
   }
+  .bg-fill-subtle {
+    background-color: var(--color-fill-subtle);
+  }
+  /* Heavy glass: very transparent, strong blur, content clearly visible behind */
+  .glass-panel {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg) 48%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 28%, transparent) 100%
+    );
+    backdrop-filter: blur(80px) saturate(200%);
+    -webkit-backdrop-filter: blur(80px) saturate(200%);
+    -moz-backdrop-filter: blur(80px) saturate(200%);
+  }
+  .glass-tabbar {
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-tabbar-bg) 48%, transparent) 0%,
+      color-mix(in srgb, var(--color-tabbar-bg) 28%, transparent) 100%
+    );
+    backdrop-filter: blur(80px) saturate(200%);
+    -webkit-backdrop-filter: blur(80px) saturate(200%);
+    -moz-backdrop-filter: blur(80px) saturate(200%);
+  }
+  .glass-surface {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-surface) 50%, transparent) 0%,
+      color-mix(in srgb, var(--color-surface) 30%, transparent) 100%
+    );
+    backdrop-filter: blur(80px) saturate(180%);
+    -webkit-backdrop-filter: blur(80px) saturate(180%);
+    -moz-backdrop-filter: blur(80px) saturate(180%);
+  }
   .chart-bar-fill {
     background-color: rgba(var(--color-gold-rgb), 0.6);
   }
@@ -66,5 +103,10 @@
     outline: none;
     border-color: rgba(var(--color-gold-rgb), 0.55) !important;
     box-shadow: 0 0 0 1px rgba(var(--color-gold-rgb), 0.35) !important;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-text);
+    opacity: 0.5;
   }
 }
