@@ -82,7 +82,7 @@ export function ExplorePage() {
       ) : (
         <>
           <FloatingTabBar
-            tabs={EXPLORE_TABS}
+            tabs={[...EXPLORE_TABS]}
             activeId={filter}
             onSelect={setFilter}
             extraAction={{ icon: Search, label: 'Find & Search', onClick: handleSearchClick }}

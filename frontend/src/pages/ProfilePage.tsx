@@ -109,6 +109,7 @@ export function ProfilePage() {
   const [languages, setLanguages] = useState<string[]>([]);
   const [languageOther, setLanguageOther] = useState('');
   const [gallery, setGallery] = useState<string[]>([]);
+  const [newGalleryUrl, setNewGalleryUrl] = useState('');
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
@@ -432,11 +433,25 @@ export function ProfilePage() {
             ))}
           </div>
           {gallery.length < MAX_GALLERY && (
-            <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--color-gold)]/20 text-[var(--color-gold)] border border-[var(--color-gold)]/30 text-sm cursor-pointer hover:bg-[var(--color-gold)]/30 mt-2">
-              <Upload className="w-4 h-4" />
-              Upload photo
-              <input type="file" accept="image/*" onChange={handleGalleryUpload} className="sr-only" />
-            </label>
+            <>
+              <div className="flex gap-2 mt-2">
+                <input
+                  type="url"
+                  placeholder="Or add image URL"
+                  value={newGalleryUrl}
+                  onChange={(e) => setNewGalleryUrl(e.target.value)}
+                  className="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm text-[var(--color-text)] placeholder:text-[#737373]"
+                />
+                <button type="button" onClick={addGalleryUrl} className="px-4 py-2 rounded-lg bg-[var(--color-gold)]/20 text-[var(--color-gold)] border border-[var(--color-gold)]/30 text-sm hover:bg-[var(--color-gold)]/30">
+                  Add
+                </button>
+              </div>
+              <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--color-gold)]/20 text-[var(--color-gold)] border border-[var(--color-gold)]/30 text-sm cursor-pointer hover:bg-[var(--color-gold)]/30 mt-2">
+                <Upload className="w-4 h-4" />
+                Upload photo
+                <input type="file" accept="image/*" onChange={handleGalleryUpload} className="sr-only" />
+              </label>
+            </>
           )}
 
           <button type="button" onClick={handleSave} className="w-full py-3 rounded-xl bg-[var(--color-gold)] text-[#0a0a0a] font-semibold">
